@@ -3,110 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AdivinhaRãs — Save The Frogs Edition</title>
+<title>Adivinha Sapos | Save The Frogs Tefé</title>
+<meta name="description" content="Ouça o canto e descubra qual sapo está cantando. Um jogo sobre os anuros da várzea, da paleovárzea e da terra firme da Amazônia.">
+<meta name="theme-color" content="#2F4A26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Spectral:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
 
 <style>
-body {
-  font-family: "Segoe UI", Roboto, sans-serif;
-  background: linear-gradient(180deg, #0b2a12, #16381a 80%);
-  color: #f6fff5;
-  display: flex; justify-content: center; align-items: center;
-  min-height: 100vh; margin: 0; padding: 10px;
+/* ====== Paleta e tipografia ====== */
+:root{
+  --papel:#ECEEE3;      /* papel de herbário */
+  --papel-2:#E1E5D3;    /* papel sombreado */
+  --tinta:#16190F;      /* preto do logo */
+  --verde:#1C9B3E;      /* verde Save The Frogs Tefé */
+  --verde-escuro:#157A31;
+  --musgo:#2F4A26;
+  --liquen:#D9DE9B;
+  --erro:#A8432C;
+  --linha:#C5CBB4;
+  --serif:"Spectral", Georgia, "Times New Roman", serif;
+  --sans:"Atkinson Hyperlegible", "Segoe UI", Roboto, sans-serif;
+  --raio:6px;
 }
-.container {
-  width: 1000px; max-width: 100%;
-  background: #f7fff8; color: #092e14;
-  border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,0.4);
-  padding: 24px; position: relative;
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh;
+  background:var(--papel); color:var(--tinta);
+  font-family:var(--sans); font-size:18px; line-height:1.5;
+  -webkit-tap-highlight-color:transparent;
 }
-h1 {text-align:center; margin:10px 0 20px; color:#0b3a18; font-size: clamp(24px, 4vw, 32px);}
-h2 {text-align:center; color:#0b3a18; font-size: clamp(20px, 3.5vw, 28px);}
-button {
-  background:#1b803a; color:white; font-weight:700;
-  padding:14px 20px; border-radius:10px; border:0; cursor:pointer; margin:4px;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  font-size: clamp(14px, 2vw, 16px);
-  min-height: 48px;
-}
-button:hover, button:active { background:#156b30; }
-button:disabled {
-  background:#ccc; cursor:not-allowed;
-}
-.button-group {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 20px 0;
-}
-.button-left { order: 1; }
-.button-center { order: 2; }
-.button-right { order: 3; }
-.grid {display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:20px;}
-@media (max-width: 768px) {
-  .grid {grid-template-columns:1fr; gap:12px;}
-}
-.option {
-  background:#fff; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1);
-  overflow:hidden; cursor:pointer; transition:transform .2s;
-  -webkit-tap-highlight-color: transparent;
-}
-.option:hover, .option:active {transform:scale(1.03);}
-.option img {width:100%; height:230px; object-fit:cover; display:block;}
-@media (max-width: 768px) {
-  .option img {height:180px;}
-}
-.option p {text-align:center; font-weight:700; margin:8px 0; color:#06361a; font-size: clamp(14px, 2.5vw, 16px); font-style: italic;}
-.option-text-only {
-  background:#fff; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1);
-  padding: 30px 20px; cursor:pointer; transition:transform .2s;
-  -webkit-tap-highlight-color: transparent;
-  text-align: center;
-  font-weight: 700;
-  font-size: clamp(18px, 3vw, 22px);
-  color: #06361a;
-  min-height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.option-text-only:hover, .option-text-only:active {transform:scale(1.03);}
-.especie-nome {
-  font-style: italic;
-}
-.info {background:#eef8ef; padding:18px; border-radius:10px; margin-top:20px;}
-.info p {font-size: clamp(14px, 2.5vw, 16px);}
-.info img {border-radius:10px; margin:4px; transition: width 0.3s;}
-.info-images-1 img {width: 100%;} /* 1 imagem = 100% da largura */
-.info-images-2 img {width: 48%;} /* 2 imagens = 48% cada */
-.info-images-3 img {width: 32%;} /* 3 ou mais imagens = 32% cada */
-@media (max-width: 768px) {
-  .info img {width:100% !important; margin:8px 0;}
-}
-.center {text-align:center;}
-.hide {display:none;}
+img{max-width:100%; display:block}
+.hide{display:none !important}
+.pagina{max-width:980px; margin:0 auto; padding:20px 24px 12px; min-height:100vh; display:flex; flex-direction:column}
+main{flex:1}
+:focus-visible{outline:3px solid var(--verde); outline-offset:3px}
 
-.footer {
-  text-align: center;
-  margin-top: 30px;
-  padding: 20px 0;
-  font-size: var(--footer-font-size, 14px);
-  color: #0b3a18;
-  font-weight: 500;
-  transition: font-size 0.3s;
+/* ====== Botões ====== */
+button{font:inherit; cursor:pointer; touch-action:manipulation}
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  min-height:52px; padding:0 22px; border-radius:var(--raio);
+  border:2px solid var(--tinta); background:transparent; color:var(--tinta);
+  font-weight:700; font-size:17px;
 }
+.btn svg{width:20px; height:20px; flex:none}
+.btn:hover{background:var(--papel-2)}
+.btn:disabled{opacity:.35; cursor:not-allowed; background:transparent}
+.btn-primario{background:var(--verde); border-color:var(--verde); color:#fff}
+.btn-primario:hover{background:var(--verde-escuro); border-color:var(--verde-escuro)}
+.navegacao{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; margin:28px 0 8px}
+.navegacao > :first-child{justify-self:start}
+.navegacao > :nth-child(2){justify-self:center}
+.navegacao > :nth-child(3){justify-self:end}
 
-#logoInicio {display:block; margin:0 auto 20px; width:min(280px, 80vw);}
+/* ====== Cabeçalho do jogo ====== */
+.topo{display:flex; align-items:center; gap:20px; padding-bottom:16px; border-bottom:1px solid var(--linha); margin-bottom:24px}
+.topo img{width:110px; mix-blend-mode:multiply}
+.progresso{flex:1; display:flex; gap:14px; justify-content:flex-end; flex-wrap:wrap}
+.grupo{display:flex; flex-direction:column; gap:5px}
+.grupo > span{font-size:13px; color:var(--musgo)}
+.celulas{display:flex; gap:4px}
+.celula{width:26px; height:10px; border-radius:2px; border:1.5px solid var(--musgo); background:transparent}
+.celula.atual{background:var(--tinta); border-color:var(--tinta)}
+.celula.certa{background:var(--verde); border-color:var(--verde)}
+.celula.errada{background:var(--erro); border-color:var(--erro)}
+
+/* ====== Abertura ====== */
+.abertura{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; min-height:78vh; padding:4vh 0}
+.abertura .logo{width:100%; max-width:400px; mix-blend-mode:multiply; justify-self:center}
+.abertura h1{font-family:var(--serif); font-weight:700; font-size:clamp(46px,7vw,76px); line-height:1; margin:0 0 18px; letter-spacing:-.01em}
+.abertura p{margin:0 0 14px; max-width:34ch}
+.abertura .btn{margin-top:14px}
+.ambientes{color:var(--musgo); font-size:16px}
+
+/* ====== Pergunta ====== */
+.pergunta-cab h2{font-family:var(--serif); font-weight:700; font-size:clamp(30px,4.4vw,44px); line-height:1.1; margin:0}
+.pergunta-cab p{margin:4px 0 0; color:var(--musgo)}
+
+/* Sonograma: o elemento de destaque */
+.sonograma{
+  margin:20px 0 24px; background:var(--musgo); border-radius:var(--raio);
+  display:flex; align-items:center; gap:18px; padding:14px 18px 14px 14px;
+}
+.tocar{
+  flex:none; width:64px; height:64px; border-radius:50%; border:0;
+  background:var(--liquen); color:var(--tinta); display:grid; place-items:center;
+}
+.tocar svg{width:26px; height:26px}
+.tocar:hover{background:#E8EBB6}
+.sonograma canvas{flex:1; height:64px; width:100%; display:block}
+.sonograma .dica{color:var(--liquen); font-size:15px; margin:0; flex:none; max-width:13ch; line-height:1.3}
+
+.pranchas{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+.prancha{
+  background:#fff; border:1px solid var(--linha); border-radius:var(--raio);
+  padding:10px 10px 0; text-align:left; color:inherit; transition:transform .15s, box-shadow .15s;
+}
+.prancha:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(47,74,38,.18)}
+.prancha img{width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:3px}
+.prancha .etiqueta{display:block; font-family:var(--serif); font-style:italic; font-weight:500; font-size:20px; padding:10px 4px 12px}
+.prancha.so-texto{padding:0; min-height:110px; display:grid; place-items:center}
+.prancha.so-texto .etiqueta{font-style:normal; font-weight:700; font-size:26px; padding:0}
+
+/* ====== Resposta ====== */
+.veredito{display:inline-flex; align-items:center; gap:8px; font-weight:700; padding:6px 12px; border-radius:var(--raio); margin-bottom:12px}
+.veredito svg{width:18px; height:18px}
+.veredito.certo{background:var(--verde); color:#fff}
+.veredito.errado{background:var(--erro); color:#fff}
+.ficha h2{font-family:var(--serif); font-style:italic; font-weight:700; font-size:clamp(34px,5vw,52px); line-height:1.05; margin:0 0 14px}
+.ficha h2.comum{font-style:normal}
+.ficha .bio{font-size:18px; max-width:68ch; margin:0 0 22px}
+.galeria{display:grid; gap:12px; grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.galeria figure{margin:0; background:var(--tinta); border-radius:var(--raio); overflow:hidden; aspect-ratio:4/5}
+.galeria.uma figure{aspect-ratio:auto}
+.galeria img{width:100%; height:100%; object-fit:contain}
+.galeria.uma img{max-height:62vh; margin:0 auto}
+.credito{font-size:13px; color:var(--musgo); margin:8px 0 0}
+.erro-texto{font-size:20px; margin:0 0 20px; max-width:40ch}
+.revelacao{display:flex; gap:18px; align-items:center; background:#fff; border:1px solid var(--linha); border-radius:var(--raio); padding:12px; max-width:560px}
+.revelacao img{width:160px; aspect-ratio:4/3; object-fit:cover; border-radius:3px}
+.revelacao p{margin:0}
+.revelacao em{font-family:var(--serif); font-size:22px; font-weight:700}
+
+/* ====== Transição ====== */
+.transicao{padding:8vh 0}
+.transicao h2, .transicao .desc, .transicao p.passo{max-width:640px}
+.transicao p.passo{color:var(--musgo); margin:0 0 6px}
+.transicao h2{font-family:var(--serif); font-weight:700; font-size:clamp(40px,6vw,64px); line-height:1.05; margin:0 0 16px}
+.transicao .desc{font-size:20px; margin:0 0 28px}
+
+/* ====== Placar ====== */
+.placar{padding:5vh 0 2vh}
+.placar h2{font-family:var(--serif); font-weight:700; font-size:clamp(40px,6vw,60px); line-height:1.05; margin:0 0 8px}
+.placar .resumo{font-size:22px; margin:0 0 18px}
+.estrelas{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px}
+.estrelas svg{width:34px; height:34px}
+.estrelas .cheia{fill:var(--verde)}
+.estrelas .vazia{fill:none; stroke:var(--musgo); stroke-width:1.5}
+.por-ambiente{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:0 0 26px; max-width:760px}
+.por-ambiente div{border-top:3px solid var(--musgo); padding-top:8px}
+.por-ambiente strong{display:block; font-family:var(--serif); font-size:30px; line-height:1.1}
+
+/* ====== Rodapé ====== */
+.rodape{border-top:1px solid var(--linha); margin-top:32px; padding:14px 0 6px; font-size:var(--footer-font-size,14px); color:var(--musgo); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.rodape a{color:inherit}
+
+/* ====== Telas pequenas (tablet em pé, celular) ====== */
+@media (max-width:760px){
+  body{font-size:17px}
+  .pagina{padding:14px 16px 10px}
+  .abertura{grid-template-columns:1fr; gap:18px; min-height:0; padding-top:2vh; text-align:left}
+  .abertura .logo{max-width:260px}
+  .topo img{width:68px}
+  .grupo > span{display:none}
+  .celula{width:12px}
+  .progresso{gap:8px}
+  .celulas{gap:3px}
+  .pranchas{gap:12px}
+  .prancha .etiqueta{font-size:17px}
+  .sonograma .dica{display:none}
+  .galeria:not(.uma){display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px}
+  .galeria:not(.uma) figure{flex:0 0 78%; scroll-snap-align:start}
+  .revelacao{flex-direction:column; align-items:flex-start}
+  .btn{padding:0 16px}
+}
+@media (max-width:480px){ .pranchas{grid-template-columns:1fr} .navegacao .btn span{display:none} }
+@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
 </style>
 </head>
 <body>
-<div class="container">
-  <img id="logoInicio" src="images/logo_savefrogs.jpg" alt="Save The Frogs Logo">
-  <h1 id="tituloInicio">Adivinha Sapos</h1>
+<div class="pagina">
 
+<main>
+  <!-- ====== Abertura ====== -->
+  <section id="inicio" class="abertura">
+    <img class="logo" src="images/logo_savefrogs.jpg" alt="Save The Frogs Tefé: um dia para falar sobre os sapos">
+    <div>
+      <h1>Adivinha Sapos</h1>
+      <p>Ouça o canto e descubra qual sapo está cantando.</p>
+      <p class="ambientes">12 espécies em três ambientes da Amazônia: várzea, paleovárzea e terra firme. No fim, uma pergunta bônus.</p>
+      <button class="btn btn-primario" onclick="iniciarJogo()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        Começar
+      </button>
+    </div>
+  </section>
 
+  <!-- ====== Cabeçalho durante o jogo ====== -->
+  <header id="topo" class="topo hide">
+    <img src="images/logo_savefrogs.jpg" alt="Save The Frogs Tefé">
+    <nav class="progresso" id="progresso" aria-label="Progresso do jogo"></nav>
+  </header>
+
+  <!-- ====== Pergunta ====== -->
+  <section id="jogo" class="hide">
+    <div class="pergunta-cab">
+      <h2 id="habitatTitulo"></h2>
+      <p id="habitatSub"></p>
+    </div>
+    <div class="sonograma">
+      <button class="tocar" id="btnSom" aria-label="Ouvir o canto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <canvas id="onda" aria-hidden="true"></canvas>
+      <p class="dica">Toque para ouvir de novo</p>
+    </div>
+    <div class="pranchas" id="opcoesGrid"></div>
+    <div class="navegacao">
+      <button class="btn" id="btnVoltar" aria-label="Voltar" onclick="voltarEspecie()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg><span>Voltar</span></button>
+      <button class="btn" aria-label="Reiniciar" onclick="reiniciar()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span>Reiniciar</span></button>
+      <span class="vazio"></span>
+    </div>
+  </section>
+
+  <!-- ====== Resposta certa / errada ====== -->
+  <section id="info" class="ficha hide"></section>
+  <section id="mensagemErro" class="ficha hide"></section>
+
+  <!-- ====== Troca de ambiente ====== -->
+  <section id="transicao" class="transicao hide">
+    <p class="passo" id="transicaoPasso"></p>
+    <h2 id="transicaoTitulo"></h2>
+    <p class="desc" id="transicaoDescricao"></p>
+    <div class="navegacao">
+      <button class="btn" aria-label="Voltar" onclick="voltarEspecie()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg><span>Voltar</span></button>
+      <button class="btn" aria-label="Reiniciar" onclick="reiniciar()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span>Reiniciar</span></button>
+      <button class="btn btn-primario" aria-label="Continuar" onclick="continuarAposTransicao()"><span>Continuar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ====== Placar ====== -->
+  <section id="final" class="placar hide">
+    <h2 id="mensagem"></h2>
+    <p class="resumo" id="resumo"></p>
+    <div class="estrelas" id="estrelas" role="img"></div>
+    <div class="por-ambiente" id="porAmbiente"></div>
+    <button class="btn btn-primario" onclick="reiniciar()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>Jogar novamente</button>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>© Criado por Thiago Bicudo</span>
+  <span>Fotos e sons: Sapoteca do INPA e Kelly Torralvo</span>
+</footer>
   <!-- ================================
        CONFIGURAÇÃO DO JOGO
        ================================ -->
@@ -338,347 +479,267 @@ button:disabled {
     }
   ];
   </script>
-  <!-- ================================
-       FIM DA CONFIGURAÇÃO
-       ================================ -->
-
- <div id="inicio" class="center">
-    <p>Escute o som e escolha a imagem da espécie correta!</p>
-    <button onclick="iniciarJogo()">Começar</button>
-  </div>
-
-  <div id="jogo" class="hide">
-    <h2 id="habitatTitulo"></h2>
-    <div class="center">
-      <button id="btnSom">▶ Ouvir som</button>
-    </div>
-    <div class="grid" id="opcoesGrid"></div>
-    <div class="button-group">
-      <button onclick="voltarEspecie()" id="btnVoltar" class="button-left">⬅ Voltar</button>
-      <button onclick="reiniciar()" class="button-center">🔄 Reiniciar</button>
-      <button onclick="proxima()" id="btnProximo" class="button-right hide">Próximo ➡</button>
-    </div>
-  </div>
-
-  <div id="info" class="hide"></div>
-  <div id="mensagemErro" class="hide center"></div>
-
-  <div id="transicao" class="hide center">
-    <h2 id="transicaoTitulo"></h2>
-    <p id="transicaoDescricao" style="font-size: 18px; margin: 20px 0;"></p>
-    <div class="button-group">
-      <button onclick="continuarAposTransicao()" class="button-right">Continuar ➡</button>
-      <button onclick="reiniciar()" class="button-center">🔄 Reiniciar</button>
-    </div>
-  </div>
-
-  <div id="final" class="hide center">
-    <h2>Resultado Final</h2>
-    <div id="estrelas" style="font-size: 40px; margin: 20px 0;"></div>
-    <p id="resumo" style="font-size: 22px; font-weight: bold;"></p>
-    <p id="mensagem" style="font-size: 18px;"></p>
-    <button onclick="reiniciar()">🔄 Jogar novamente</button>
-  </div>
-
-  <div class="footer">
-    <p>© Criado por Thiago Bicudo</p>
-  </div>
-</div>
 
 <script>
-let etapa=0, acertos=0, historicoRespostas=[];
-const inicio=document.getElementById("inicio");
-const jogo=document.getElementById("jogo");
-const info=document.getElementById("info");
-const mensagemErro=document.getElementById("mensagemErro");
-const transicao=document.getElementById("transicao");
-const final=document.getElementById("final");
-const habitatTitulo=document.getElementById("habitatTitulo");
-const opcoesGrid=document.getElementById("opcoesGrid");
-const btnSom=document.getElementById("btnSom");
-const btnVoltar=document.getElementById("btnVoltar");
-const btnProximo=document.getElementById("btnProximo");
-const player=new Audio();
-const resumo=document.getElementById("resumo");
-const mensagem=document.getElementById("mensagem");
-const estrelas=document.getElementById("estrelas");
+// ====== Estado do jogo ======
+let etapa = 0;
+let respostas = [];               // true = acertou, false = errou, undefined = não respondeu
+const el = id => document.getElementById(id);
+const telas = ["inicio","jogo","info","mensagemErro","transicao","final"];
 
-// Configuração dos habitats com suas imagens
 const habitats = {
-  "Várzea": {
-    imagem: "images/habitat_varzea.jpg",
-    descricao: "Áreas periodicamente inundadas, ricas em biodiversidade aquática."
-  },
-  "Paleovárzea": {
-    imagem: "images/habitat_paleovarzea.jpg",
-    descricao: "Florestas antigas com solos mais elevados, com características únicas."
-  },
-  "Terra firme": {
-    imagem: "images/habitat_terrafirme.jpg",
-    descricao: "Florestas de terras altas que não sofrem inundações periódicas."
-  }
+  "Várzea":      { descricao: "Áreas periodicamente inundadas, ricas em biodiversidade aquática." },
+  "Paleovárzea": { descricao: "Florestas antigas com solos mais elevados, com características únicas." },
+  "Terra firme": { descricao: "Florestas de terras altas que não sofrem inundações periódicas." }
+};
+const ordemHabitats = [...new Set(perguntas.map(p => p.habitat))];
+
+const icone = {
+  voltar:   '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>',
+  avancar:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg>',
+  reiniciar:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>',
+  certo:    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
+  errado:   '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z"/></svg>',
+  play:     '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>',
+  pause:    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
 };
 
+function mostrarTela(id){
+  telas.forEach(t => el(t).classList.toggle("hide", t !== id));
+  el("topo").classList.toggle("hide", id === "inicio");
+  desenharProgresso();
+  window.scrollTo({top:0});
+}
+
+// ====== Áudio e sonograma ======
+const player = new Audio();
+player.preload = "auto";
+let audioCtx = null, analyser = null, dadosFreq = null, animando = false;
+
+function prepararAudio(){
+  // Web Audio só funciona com o jogo publicado (http/https); aberto como arquivo, o desenho é simulado
+  if (audioCtx || !/^https?:$/.test(location.protocol)) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new Ctx();
+    const fonte = audioCtx.createMediaElementSource(player);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.75;
+    fonte.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    dadosFreq = new Uint8Array(analyser.frequencyBinCount);
+  } catch(e) { audioCtx = null; analyser = null; }
+}
+
+function tocar(){
+  if (audioCtx && audioCtx.state !== "running") audioCtx.resume();
+  player.currentTime = 0;
+  player.play().catch(() => {});   // tablets podem bloquear o som automático; o botão resolve
+}
+function pararSom(){ player.pause(); player.currentTime = 0; }
+
+player.addEventListener("play",  () => { el("btnSom").innerHTML = icone.pause; el("btnSom").setAttribute("aria-label","Pausar o canto"); if(!animando){animando=true; requestAnimationFrame(desenharOnda);} });
+player.addEventListener("pause", () => { el("btnSom").innerHTML = icone.play;  el("btnSom").setAttribute("aria-label","Ouvir o canto"); });
+player.addEventListener("ended", () => { el("btnSom").innerHTML = icone.play;  el("btnSom").setAttribute("aria-label","Ouvir o canto"); });
+el("btnSom").onclick = () => player.paused ? (player.play().catch(()=>{}), audioCtx && audioCtx.resume()) : player.pause();
+
+function desenharOnda(){
+  const c = el("onda"), ctx = c.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== w*dpr || c.height !== h*dpr){ c.width = w*dpr; c.height = h*dpr; }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const barras = Math.max(24, Math.floor(w / 7));
+  const tocando = !player.paused && !player.ended;
+  for (let i = 0; i < barras; i++){
+    let v;
+    if (tocando && analyser){
+      analyser.getByteFrequencyData(dadosFreq);
+      const idx = Math.floor(i / barras * dadosFreq.length * 0.8);
+      v = dadosFreq[idx] / 255;
+    } else if (tocando){
+      v = 0.25 + 0.55 * Math.abs(Math.sin(i*0.55 + performance.now()/140) * Math.sin(i*0.17 + performance.now()/400));
+    } else {
+      v = 0.06;
+    }
+    const bh = Math.max(3, v * h);
+    ctx.fillStyle = tocando ? "#D9DE9B" : "rgba(217,222,155,.35)";
+    ctx.fillRect(i * (w / barras), (h - bh) / 2, Math.max(2, w / barras - 3), bh);
+  }
+  if (tocando) requestAnimationFrame(desenharOnda); else animando = false;
+}
+window.addEventListener("resize", () => { if (!animando) desenharOnda(); });
+
+// ====== Progresso ======
+function desenharProgresso(){
+  el("progresso").innerHTML = ordemHabitats.map(hab => {
+    const celulas = perguntas.map((p,i) => p.habitat !== hab ? "" : (() => {
+      let cls = "celula";
+      if (respostas[i] === true) cls += " certa";
+      else if (respostas[i] === false) cls += " errada";
+      else if (i === etapa) cls += " atual";
+      const estado = respostas[i] === true ? "acertou" : respostas[i] === false ? "errou" : (i === etapa ? "atual" : "a responder");
+      return `<span class="${cls}" title="${hab} ${p.especieNum}: ${estado}"></span>`;
+    })()).join("");
+    return `<div class="grupo"><span>${hab}</span><div class="celulas">${celulas}</div></div>`;
+  }).join("");
+  const feitas = respostas.filter(r => r !== undefined).length;
+  el("progresso").setAttribute("aria-label", `Progresso: ${feitas} de ${perguntas.length} respondidas`);
+}
+
+// ====== Fluxo ======
 function iniciarJogo(){
-  etapa=0; acertos=0; historicoRespostas=[];
-  inicio.classList.add("hide");
-  final.classList.add("hide");
-  document.getElementById("logoInicio").classList.add("hide");
-  document.getElementById("tituloInicio").classList.add("hide");
+  etapa = 0; respostas = [];
+  prepararAudio();
+  if (audioCtx) audioCtx.resume();
   mostrarPergunta();
 }
 
+function iniciaNovoAmbiente(i){
+  return i > 0 && !perguntas[i].bonus && perguntas[i].habitat !== perguntas[i-1].habitat;
+}
+
 function mostrarPergunta(){
-  // Verifica se mudou de habitat (a cada 4 perguntas)
-  const habitatAtual = perguntas[etapa].habitat;
-  const habitatAnterior = etapa > 0 ? perguntas[etapa - 1].habitat : null;
-  
-  if (habitatAtual !== habitatAnterior && etapa > 0 && !perguntas[etapa].bonus) {
-    mostrarTransicao();
-    return;
-  }
+  const p = perguntas[etapa];
+  mostrarTela("jogo");
 
-  // Para o som anterior
-  player.pause();
-  player.currentTime = 0;
-
-  jogo.classList.remove("hide");
-  info.classList.add("hide");
-  mensagemErro.classList.add("hide");
-  btnProximo.classList.add("hide");
-
-  const p=perguntas[etapa];
-  
-  // Título diferente para pergunta bônus
-  if(p.bonus) {
-    habitatTitulo.textContent = "🎁 Pergunta Bônus - O que você está ouvindo?";
+  if (p.bonus){
+    el("habitatTitulo").textContent = "Pergunta bônus";
+    el("habitatSub").textContent = "Que animal está cantando?";
   } else {
-    habitatTitulo.textContent = `Habitat: ${p.habitat} — Espécie ${p.especieNum} de 4`;
+    el("habitatTitulo").textContent = p.habitat;
+    el("habitatSub").textContent = `Espécie ${p.especieNum} de 4. Que sapo está cantando?`;
   }
-  
-  opcoesGrid.innerHTML="";
-  
-  // Toca o som automaticamente (com fallback para dispositivos móveis)
-  player.src=p.som;
-  player.play().catch(err => {
-    console.log("Autoplay bloqueado - clique no botão para ouvir");
-  });
-  
-  btnSom.onclick=()=>{player.currentTime = 0; player.play();};
-  
-  // Habilitar/desabilitar botão voltar
-  btnVoltar.disabled = etapa === 0;
-  btnVoltar.style.opacity = etapa === 0 ? "0.5" : "1";
-  btnVoltar.style.cursor = etapa === 0 ? "not-allowed" : "pointer";
 
-  // Renderizar opções (com ou sem imagem)
-  p.opcoes.forEach((op,idx)=>{
-    const div=document.createElement("div");
-    
-    if(op.img) {
-      // Opção com imagem (perguntas normais)
-      div.className="option";
-      div.innerHTML=`<img src="${op.img}" alt="${op.nome}"><p>${op.nome}</p>`;
+  el("btnVoltar").disabled = etapa === 0;
+
+  el("opcoesGrid").innerHTML = "";
+  p.opcoes.forEach((op, idx) => {
+    const b = document.createElement("button");
+    if (op.img){
+      b.className = "prancha";
+      b.innerHTML = `<img src="${op.img}" alt="Foto de ${op.nome}" loading="lazy"><span class="etiqueta">${op.nome}</span>`;
     } else {
-      // Opção só texto (pergunta bônus)
-      div.className="option-text-only";
-      div.textContent=op.nome;
+      b.className = "prancha so-texto";
+      b.innerHTML = `<span class="etiqueta">${op.nome}</span>`;
     }
-    
-    div.onclick=()=>verificar(idx);
-    opcoesGrid.appendChild(div);
+    b.onclick = () => verificar(idx);
+    el("opcoesGrid").appendChild(b);
   });
+
+  player.src = p.som;
+  desenharOnda();
+  tocar();
 }
 
 function verificar(idx){
-  const p=perguntas[etapa];
-  const correta=idx===p.correta;
-  historicoRespostas[etapa] = correta;
-  
-  // Para o som quando responde
-  player.pause();
-  player.currentTime = 0;
-  
-  if(correta){acertos++; mostrarInfo(p);}
-  else mostrarErro();
+  const p = perguntas[etapa];
+  respostas[etapa] = idx === p.correta;
+  pararSom();
+  if (respostas[etapa]) mostrarInfo(p); else mostrarErro(p);
+}
+
+function botoesNavegacao(){
+  const ultimo = etapa === perguntas.length - 1;
+  return `<div class="navegacao">
+    <button class="btn" aria-label="Voltar" onclick="voltarEspecie()">${icone.voltar}<span>Voltar</span></button>
+    <button class="btn" aria-label="Reiniciar" onclick="reiniciar()">${icone.reiniciar}<span>Reiniciar</span></button>
+    <button class="btn btn-primario" aria-label="${ultimo ? "Ver resultado" : "Próximo"}" onclick="proxima()"><span>${ultimo ? "Ver resultado" : "Próximo"}</span>${icone.avancar}</button>
+  </div>`;
 }
 
 function mostrarInfo(p){
-  jogo.classList.add("hide");
-  info.classList.remove("hide");
-  
-  // Calcula o número de imagens para definir a classe CSS apropriada
-  const numImagens = p.especie.imagens.length;
-  let classImagens = 'info-images-3'; // padrão: 3 ou mais imagens
-  
-  if(numImagens === 1) {
-    classImagens = 'info-images-1';
-  } else if(numImagens === 2) {
-    classImagens = 'info-images-2';
-  }
-  
-  // Verifica se é a pergunta bônus (morcego) para adicionar crédito
-  const creditoImagem = p.bonus ? '<p style="text-align:center; font-size:10px; color:#666; margin-top:8px;">©Fonoteca Carajás</p>' : '';
-  
-  info.innerHTML=`
-    <h2 class="especie-nome">${p.especie.nome}</h2>
-    <p><strong>Correto!</strong> Veja mais sobre esta espécie abaixo.</p>
-    <div class="info">
-      <p>${p.especie.bio}</p>
-      <div class="${classImagens}">${p.especie.imagens.map(i=>`<img src="${i}">`).join("")}</div>
-      ${creditoImagem}
+  const n = p.especie.imagens.length;
+  const credito = p.bonus ? '<p class="credito">Foto: ©Fonoteca Carajás</p>' : "";
+  el("info").innerHTML = `
+    <span class="veredito certo">${icone.certo}Acertou!</span>
+    <h2 class="${p.bonus ? "comum" : ""}">${p.especie.nome}</h2>
+    <p class="bio">${p.especie.bio}</p>
+    <div class="galeria ${n === 1 ? "uma" : ""}" style="--n:${Math.min(n,3)}">
+      ${p.especie.imagens.map(i => `<figure><img src="${i}" alt="${p.especie.nome}" loading="lazy"></figure>`).join("")}
     </div>
-    <div class="button-group">
-      <button onclick="voltarEspecie()" class="button-left">⬅ Voltar</button>
-      <button onclick="reiniciar()" class="button-center">🔄 Reiniciar</button>
-      <button onclick="proxima()" class="button-right">Próximo ➡</button>
-    </div>`;
+    ${credito}
+    ${botoesNavegacao()}`;
+  mostrarTela("info");
 }
 
-function mostrarErro(){
-  jogo.classList.add("hide");
-  mensagemErro.classList.remove("hide");
-  mensagemErro.innerHTML=`
-    <p><strong>Que pena, você errou.</strong><br>Não desista, a próxima você acerta!</p>
-    <div class="button-group">
-      <button onclick="voltarEspecie()" class="button-left">⬅ Voltar</button>
-      <button onclick="reiniciar()" class="button-center">🔄 Reiniciar</button>
-      <button onclick="proxima()" class="button-right">Próximo ➡</button>
-    </div>`;
+function mostrarErro(p){
+  const certa = p.opcoes[p.correta];
+  const revelacao = certa.img
+    ? `<div class="revelacao"><img src="${certa.img}" alt="Foto de ${certa.nome}"><p>O canto era de<br><em>${certa.nome}</em></p></div>`
+    : `<div class="revelacao"><p>O som era de um <em style="font-style:normal">${certa.nome.toLowerCase()}</em>.</p></div>`;
+  el("mensagemErro").innerHTML = `
+    <span class="veredito errado">${icone.errado}Não foi dessa vez</span>
+    <p class="erro-texto">Não desista, a próxima você acerta!</p>
+    ${revelacao}
+    ${botoesNavegacao()}`;
+  mostrarTela("mensagemErro");
 }
 
 function proxima(){
   etapa++;
-  if(etapa>=perguntas.length) mostrarPlacar();
+  if (etapa >= perguntas.length) mostrarPlacar();
+  else if (iniciaNovoAmbiente(etapa)) mostrarTransicao();
   else mostrarPergunta();
 }
 
 function mostrarTransicao(){
-  jogo.classList.add("hide");
-  info.classList.add("hide");
-  mensagemErro.classList.add("hide");
-  transicao.classList.remove("hide");
-  
-  const habitatAtual = perguntas[etapa].habitat;
-  
-  // Verifica se é a transição para a pergunta bônus
-  if(perguntas[etapa].bonus) {
-    document.getElementById("transicaoTitulo").textContent = "🎁 Preparado para a Pergunta Bônus?";
-    document.getElementById("transicaoDescricao").textContent = "Vamos testar sua audição com um desafio especial! Identifique o som que você vai ouvir.";
-    return;
-  }
-  
-  const habitatInfo = habitats[habitatAtual];
-  
-  document.getElementById("transicaoTitulo").textContent = `Agora vamos para o ambiente de ${habitatAtual}`;
-  document.getElementById("transicaoDescricao").textContent = habitatInfo.descricao;
+  pararSom();
+  const hab = perguntas[etapa].habitat;
+  el("transicaoPasso").textContent = `Ambiente ${ordemHabitats.indexOf(hab) + 1} de ${ordemHabitats.filter(h => habitats[h]).length}`;
+  el("transicaoTitulo").textContent = hab;
+  el("transicaoDescricao").textContent = habitats[hab] ? habitats[hab].descricao : "";
+  mostrarTela("transicao");
 }
 
-function continuarAposTransicao(){
-  transicao.classList.add("hide");
-  jogo.classList.remove("hide");
-  
-  // Para o som anterior
-  player.pause();
-  player.currentTime = 0;
-  
-  const p=perguntas[etapa];
-  
-  // Título diferente para pergunta bônus
-  if(p.bonus) {
-    habitatTitulo.textContent = "🎁 Pergunta Bônus - O que você está ouvindo?";
-  } else {
-    habitatTitulo.textContent = `Habitat: ${p.habitat} — Espécie ${p.especieNum} de 4`;
-  }
-  
-  opcoesGrid.innerHTML="";
-  
-  // Toca o som automaticamente (com fallback para dispositivos móveis)
-  player.src=p.som;
-  player.play().catch(err => {
-    console.log("Autoplay bloqueado - clique no botão para ouvir");
-  });
-  
-  btnSom.onclick=()=>{player.currentTime = 0; player.play();};
-  
-  // Habilitar/desabilitar botão voltar
-  btnVoltar.disabled = etapa === 0;
-  btnVoltar.style.opacity = etapa === 0 ? "0.5" : "1";
-  btnVoltar.style.cursor = etapa === 0 ? "not-allowed" : "pointer";
+function continuarAposTransicao(){ mostrarPergunta(); }
 
-  // Renderizar opções (com ou sem imagem)
-  p.opcoes.forEach((op,idx)=>{
-    const div=document.createElement("div");
-    
-    if(op.img) {
-      // Opção com imagem (perguntas normais)
-      div.className="option";
-      div.innerHTML=`<img src="${op.img}" alt="${op.nome}"><p>${op.nome}</p>`;
-    } else {
-      // Opção só texto (pergunta bônus)
-      div.className="option-text-only";
-      div.textContent=op.nome;
-    }
-    
-    div.onclick=()=>verificar(idx);
-    opcoesGrid.appendChild(div);
-  });
+function voltarEspecie(){
+  if (etapa === 0) return;
+  // Volta para a espécie anterior e apaga as respostas a partir dela
+  etapa--;
+  respostas.length = etapa;
+  mostrarPergunta();
 }
 
 function mostrarPlacar(){
-  info.classList.add("hide");
-  mensagemErro.classList.add("hide");
-  final.classList.remove("hide");
-  
-  // Gerar estrelas
-  let estrelasHtml = "";
-  for(let i = 0; i < perguntas.length; i++){
-    if(i < acertos){
-      estrelasHtml += "⭐";
-    } else {
-      estrelasHtml += "☆";
-    }
-  }
-  estrelas.innerHTML = estrelasHtml;
-  
-  resumo.textContent=`Você acertou ${acertos} de ${perguntas.length} espécies`;
-  let msg="";
-  if(acertos>10) msg="Uau! Você é um expert!";
-  else if(acertos>7) msg="Parabéns! Você conhece muito!";
-  else if(acertos>3) msg="Muito bom! Continue aprendendo!";
-  else msg="Não desanime! Observe e escute mais a natureza!";
-  mensagem.textContent=msg;
+  pararSom();
+  etapa = perguntas.length;
+  const acertos = respostas.filter(r => r === true).length;
+  const total = perguntas.length;
+
+  let msg;
+  if (acertos > 10) msg = "Uau! Você é um expert!";
+  else if (acertos > 7) msg = "Parabéns! Você conhece muito!";
+  else if (acertos > 3) msg = "Muito bom! Continue aprendendo!";
+  else msg = "Não desanime! Observe e escute mais a natureza!";
+  el("mensagem").textContent = msg;
+  el("resumo").textContent = `Você acertou ${acertos} de ${total}.`;
+
+  const estrela = cls => `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${cls}" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>`;
+  el("estrelas").innerHTML = perguntas.map((_, i) => estrela(i < acertos ? "cheia" : "vazia")).join("");
+  el("estrelas").setAttribute("aria-label", `${acertos} estrelas de ${total}`);
+
+  el("porAmbiente").innerHTML = ordemHabitats.map(hab => {
+    const idx = perguntas.map((p,i) => p.habitat === hab ? i : -1).filter(i => i >= 0);
+    const ok = idx.filter(i => respostas[i] === true).length;
+    const nome = hab === "Bônus" ? "Pergunta bônus" : hab;
+    return `<div><strong>${ok} de ${idx.length}</strong>${nome}</div>`;
+  }).join("");
+
+  mostrarTela("final");
 }
 
 function reiniciar(){
-  etapa=0; acertos=0; historicoRespostas=[];
-  
-  // Para o som ao reiniciar
-  player.pause();
-  player.currentTime = 0;
-  
-  inicio.classList.remove("hide");
-  jogo.classList.add("hide");
-  info.classList.add("hide");
-  mensagemErro.classList.add("hide");
-  final.classList.add("hide");
-  transicao.classList.add("hide");
-  document.getElementById("logoInicio").classList.remove("hide");
-  document.getElementById("tituloInicio").classList.remove("hide");
+  pararSom();
+  etapa = 0; respostas = [];
+  mostrarTela("inicio");
 }
 
-function voltarEspecie(){
-  if(etapa === 0) return;
-  
-  // Se tinha acertado a pergunta anterior, diminui o contador
-  if(historicoRespostas[etapa - 1] === true){
-    acertos--;
-  }
-  
-  etapa--;
-  historicoRespostas[etapa] = undefined;
-  mostrarPergunta();
-}
+desenharProgresso();
 </script>
+</div>
 </body>
 </html>
